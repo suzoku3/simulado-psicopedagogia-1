@@ -1,0 +1,126 @@
+  <!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulado Psicopedagogo - Blumenau</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+      background-color: #f0f0f0;
+    }
+    h1, h2 {
+      color: #2c3e50;
+    }
+    .question {
+      background-color: #fff;
+      padding: 15px;
+      margin-bottom: 10px;
+      border-radius: 8px;
+      box-shadow: 0 0 4px rgba(0,0,0,0.1);
+    }
+    .question p {
+      margin: 0 0 10px;
+    }
+    .result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #dff0d8;
+      border: 1px solid #d0e9c6;
+      border-radius: 8px;
+      display: none;
+    }
+    button {
+      margin-top: 20px;
+      padding: 10px 15px;
+      font-size: 16px;
+      cursor: pointer;
+      border: none;
+      background-color: #3498db;
+      color: white;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+  <h1>Simulado - Psicopedagogo</h1>
+  <form id="quizForm"></form>
+  <button type="button" onclick="verNota()">Ver sua nota</button>
+  <div class="result" id="resultado"></div>
+
+  <script>
+    const perguntas = [
+      // As 40 perguntas com índice de resposta correta
+      {enunciado: "1. Assinale a alternativa em que todas as palavras estão grafadas corretamente:", opcoes: ["A) Enchergar, exceção, privilégio", "B) Exceção, enxergar, privilégio", "C) Enxergar, execessão, previlégio", "D) Eceção, enxergar, privilegio"], correta: 1},
+      {enunciado: "2. Assinale a alternativa em que há erro de concordância verbal:", opcoes: ["A) Faz três semanas que não vejo o aluno.", "B) Houveram muitos problemas na turma.", "C) Havia dificuldades no aprendizado.", "D) Todos os estudantes participaram da atividade."], correta: 1},
+      {enunciado: "3. Em \"O professor sugeriu que os alunos *lessem* mais\", o verbo está no:", opcoes: ["A) Presente do indicativo", "B) Pretérito perfeito", "C) Pretérito imperfeito do subjuntivo", "D) Futuro do subjuntivo"], correta: 2},
+      {enunciado: "4. Qual alternativa apresenta um sinônimo da palavra “mediação” no contexto educacional?", opcoes: ["A) Julgamento", "B) Conflito", "C) Intervenção", "D) Indiferença"], correta: 2},
+      {enunciado: "5. Assinale a frase com pontuação correta:", opcoes: ["A) O aluno João, que se destacou, ganhou um prêmio.", "B) O aluno João que, se destacou ganhou um prêmio.", "C) O aluno, João que se destacou ganhou um prêmio.", "D) O aluno João que se destacou, ganhou um prêmio."], correta: 0},
+      {enunciado: "6. “Ela preferiu *ler* a estudar.” O termo destacado é:", opcoes: ["A) Substantivo", "B) Adjetivo", "C) Verbo", "D) Advérbio"], correta: 2},
+      {enunciado: "7. Marque a alternativa com erro de regência:", opcoes: ["A) Assistimos ao filme.", "B) Obedeceu às regras.", "C) Chegamos na escola.", "D) Preferiu sair a ficar."], correta: 2},
+      {enunciado: "8. Em qual alternativa o sujeito é indeterminado?", opcoes: ["A) Chegaram atrasados.", "B) Vendeu-se bem o livro.", "C) Vive-se bem aqui.", "D) As crianças cantaram."], correta: 2},
+      {enunciado: "9. Assinale a alternativa com uso incorreto da crase:", opcoes: ["A) Dirigiu-se à escola.", "B) Entregou o material à professora.", "C) Fez referência à colega.", "D) Foi à pé para a escola."], correta: 3},
+      {enunciado: "10. “A criança *brinca* todos os dias.” O tempo verbal é:", opcoes: ["A) Futuro", "B) Presente do indicativo", "C) Pretérito imperfeito", "D) Pretérito perfeito"], correta: 1},
+      {enunciado: "11. Qual é o órgão responsável pela gestão da educação no município de Blumenau?", opcoes: ["A) Secretaria Municipal de Educação", "B) Conselho Estadual de Educação", "C) Câmara Municipal", "D) Ministério da Educação"], correta: 0},
+{enunciado: "12. O Plano Municipal de Educação (PME) de Blumenau tem vigência de:", opcoes: ["A) 4 anos", "B) 6 anos", "C) 10 anos", "D) 12 anos"], correta: 2},
+{enunciado: "13. A Lei Orgânica do Município de Blumenau garante:", opcoes: ["A) Educação infantil apenas para crianças com deficiência", "B) Ensino médio gratuito", "C) Atendimento especializado a estudantes com dificuldades de aprendizagem", "D) Apenas ensino superior gratuito"], correta: 2},
+{enunciado: "14. O Conselho Municipal de Educação de Blumenau tem como função:", opcoes: ["A) Julgar ações contra professores", "B) Administrar recursos da educação", "C) Normatizar e fiscalizar o sistema municipal de ensino", "D) Elaborar livros didáticos"], correta: 2},
+{enunciado: "15. A carga horária mínima anual prevista na rede municipal de ensino fundamental é:", opcoes: ["A) 600 horas", "B) 700 horas", "C) 800 horas", "D) 1000 horas"], correta: 2},
+{enunciado: "16. Conforme a legislação municipal, a inclusão escolar deve ser:", opcoes: ["A) Facultativa, a critério da escola", "B) Realizada por meio de salas separadas", "C) Desenvolvida com apoio de equipe multiprofissional", "D) Permitida apenas mediante laudo médico"], correta: 2},
+{enunciado: "17. A LDO de Blumenau é:", opcoes: ["A) Lei de Diretrizes Orçamentárias", "B) Lei de Diretrizes Operacionais", "C) Lei de Desenvolvimento Obrigatório", "D) Lei de Direitos e Obrigações"], correta: 0},
+{enunciado: "18. A responsabilidade de garantir o transporte escolar na área rural é da:", opcoes: ["A) Família", "B) Escola", "C) Secretaria de Transportes", "D) Prefeitura Municipal"], correta: 3},
+{enunciado: "19. A merenda escolar é oferecida:", opcoes: ["A) Apenas para alunos da educação infantil", "B) Somente para famílias com baixa renda", "C) A todos os estudantes da rede municipal", "D) Apenas em casos excepcionais"], correta: 2},
+{enunciado: "20. A Lei Municipal nº 8.532/2017 de Blumenau trata sobre:", opcoes: ["A) Criação do plano de cargos e salários", "B) Inclusão de tecnologia na rede municipal", "C) Políticas públicas de atendimento ao educando", "D) Programa de valorização da infância"], correta: 2},
+{enunciado: "21. A psicopedagogia se ocupa prioritariamente de:", opcoes: ["A) Avaliação institucional", "B) Processos de aprendizagem e suas dificuldades", "C) Diagnóstico médico", "D) Psicoterapia infantil"], correta: 1},
+{enunciado: "22. Qual das alternativas representa um sinal de dificuldade de aprendizagem?", opcoes: ["A) Boa socialização", "B) Participação ativa em sala", "C) Distração frequente e rendimento abaixo do esperado", "D) Interesse por leitura"], correta: 2},
+{enunciado: "23. A atuação do psicopedagogo institucional na escola tem como foco:", opcoes: ["A) Atender apenas alunos com laudo", "B) Mediar conflitos entre professores", "C) Promover ações preventivas e orientadoras", "D) Avaliar currículos escolares"], correta: 2},
+{enunciado: "24. A psicopedagogia considera o aluno como um ser:", opcoes: ["A) Exclusivamente racional", "B) Neutro no processo de ensino", "C) Com história e contexto que influenciam na aprendizagem", "D) Passivo na construção do conhecimento"], correta: 2},
+{enunciado: "25. A avaliação psicopedagógica inicial inclui:", opcoes: ["A) Apenas aplicação de testes padronizados", "B) Observação, entrevistas, testes e jogos", "C) Apenas anamnese com os pais", "D) Provas escritas e orais"], correta: 1},
+{enunciado: "26. Em relação à dislexia, é correto afirmar:", opcoes: ["A) É sempre causada por má alfabetização", "B) É uma condição irreversível e sem tratamento", "C) Está relacionada à dificuldade na leitura e escrita", "D) Não interfere no desempenho escolar"], correta: 2},
+{enunciado: "27. O psicopedagogo pode atuar na escola como:", opcoes: ["A) Professor substituto", "B) Coordenador pedagógico", "C) Agente de limpeza", "D) Apoio técnico especializado"], correta: 3},
+{enunciado: "28. Um plano de intervenção psicopedagógica deve:", opcoes: ["A) Ser padronizado para todos os alunos", "B) Ser elaborado após diagnóstico e ajustado individualmente", "C) Ser definido pela equipe gestora", "D) Ser igual ao plano do professor"], correta: 1},
+{enunciado: "29. A dificuldade de aprendizagem deve ser compreendida como:", opcoes: ["A) Falta de esforço do aluno", "B) Problema exclusivamente familiar", "C) Um desafio multidimensional", "D) Um transtorno sempre neurológico"], correta: 2},
+{enunciado: "30. A ludicidade no processo psicopedagógico:", opcoes: ["A) Deve ser evitada com adolescentes", "B) É ferramenta útil para avaliação e intervenção", "C) É dispensável no ensino fundamental", "D) Prejudica o foco da criança"], correta: 1},
+{enunciado: "31. O psicopedagogo deve dialogar com a equipe escolar para:", opcoes: ["A) Aplicar sanções disciplinares", "B) Reformar o plano de ensino", "C) Apoiar a inclusão e práticas pedagógicas", "D) Elaborar relatórios financeiros"], correta: 2},
+{enunciado: "32. A psicopedagogia institucional busca:", opcoes: ["A) Mediar relações no contexto da aprendizagem", "B) Substituir o psicólogo escolar", "C) Fazer intervenções clínicas", "D) Focar em problemas comportamentais apenas"], correta: 0},
+{enunciado: "33. O principal objetivo do psicopedagogo na escola é:", opcoes: ["A) Ensinar conteúdos específicos", "B) Identificar e intervir nos processos de aprendizagem com dificuldades", "C) Cobrar notas altas dos alunos", "D) Disciplinar os estudantes"], correta: 1},
+{enunciado: "34. O uso de jogos na psicopedagogia tem como função:", opcoes: ["A) Apenas recreativa", "B) Diagnóstica, terapêutica e educativa", "C) Substituir o ensino tradicional", "D) Preencher o tempo livre"], correta: 1},
+{enunciado: "35. A construção da aprendizagem é:", opcoes: ["A) Biológica apenas", "B) Social apenas", "C) Um processo biopsicossocial", "D) Determinada por QI"], correta: 2},
+{enunciado: "36. Uma das funções do psicopedagogo é:", opcoes: ["A) Aplicar provas finais", "B) Realizar testes psicológicos sem formação", "C) Observar e intervir em dificuldades cognitivas e emocionais", "D) Atuar como psicólogo clínico"], correta: 2},
+{enunciado: "37. Em casos de bullying, o psicopedagogo deve:", opcoes: ["A) Ignorar, pois é papel do coordenador", "B) Encaminhar à família e promover ações educativas", "C) Punição imediata ao agressor", "D) Afastar o aluno agredido"], correta: 1},
+{enunciado: "38. A intervenção precoce é importante porque:", opcoes: ["A) Evita burocracia", "B) Ajuda a identificar e reduzir dificuldades desde o início", "C) Serve para rotular o aluno", "D) Substitui a ação do professor"], correta: 1},
+{enunciado: "39. A parceria com a família é importante porque:", opcoes: ["A) Ajuda a identificar dificuldades e encontrar estratégias conjuntas", "B) É opcional para o psicopedagogo", "C) Serve apenas para formalizar reuniões", "D) Impede o trabalho pedagógico"], correta: 0},
+{enunciado: "40. A psicopedagogia se baseia em teorias como:", opcoes: ["A) Behaviorismo apenas", "B) Humanismo apenas", "C) Piaget, Vygotsky e construtivismo", "D) Pavlov e Darwin exclusivamente"], correta: 2}
+    ];
+
+    const form = document.getElementById("quizForm");
+
+    perguntas.forEach((q, idx) => {
+      const div = document.createElement("div");
+      div.className = "question";
+      div.innerHTML = `<p><strong>${q.enunciado}</strong></p>` +
+        q.opcoes.map((opcao, i) => `
+          <label><input type="radio" name="q${idx}" value="${i}"> ${opcao}</label><br>
+        `).join("");
+      form.appendChild(div);
+    });
+
+    function verNota() {
+      let acertos = 0;
+      const total = perguntas.length;
+      let respostas = "";
+
+      perguntas.forEach((q, idx) => {
+        const selecionada = form[`q${idx}`].value;
+        const correta = q.correta;
+        if (parseInt(selecionada) === correta) acertos++;
+        respostas += `<p><strong>Questão ${idx + 1}:</strong> Sua resposta: ${q.opcoes[selecionada] || "Nenhuma"}<br>Resposta correta: ${q.opcoes[correta]}</p>`;
+      });
+
+      document.getElementById("resultado").innerHTML = `<h2>Resultado</h2><p>Você acertou ${acertos} de ${total} questões.</p>` + respostas;
+      document.getElementById("resultado").style.display = "block";
+    }
+  </script>
+</body>
+</html>
